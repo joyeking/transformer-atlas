@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Explore Ethiopia’s distribution grid, open 15 and 33 kV transformers in 3D and trace their components to manufacturer drawings.">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<title>Transformer Atlas | Ethiopia</title>
+<link rel="stylesheet" href="atlas.css">
+<script defer src="three.min.js"></script><script defer src="catalog.js"></script><script defer src="ratings.js"></script><script defer src="model.js"></script><script defer src="atlas.js"></script><script defer src="geography.js"></script><script defer src="globe.js"></script><script defer src="landing.js"></script><script defer src="pages.js"></script>
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="landing.css">
+</head><body class="home">
+<header><a href="#home" class="brand">
+<svg width="46" height="36" viewBox="0 0 46 36" aria-hidden="true" fill="currentColor"><path d="M0 2h29l-4.5 8H18v24h-8V10H0zM31 2h6l9 32h-8.5l-1.8-7h-7.2L25 34h-6l12.8-24.6-6.6 7.3L31 2zm2.3 13-3.1 6h4.6z"/></svg>
+<span>Transformer <br>Atlas</span></a>
+<nav id="nav"><a href="#home">Home</a><a href="#explorer">3D Explorer</a><a href="#suppliers">Suppliers</a><a href="#tenders">Tender Guide</a><a href="#about">About</a></nav>
+<div class="headTools">
+<button id="country" aria-label="Ethiopian grid information"><span class="flag">✩</span><span>Ethiopia</span></button>
+<button id="help" data-icon="help" aria-label="How to use"></button>
+<button aria-expanded="false" id="hamburger" aria-label="Menu" data-icon="bars"></button></div>
+</header>
+<main id="landing">
+  <div class="orbit">
+    <section class="hero" aria-labelledby="slogan">
+      <div class="heroCopy">
+        <p class="kicker">Distribution transformers</p>
+        <h1 id="slogan"><span>From the</span> <span>grid to</span> <span>your home.</span></h1>
+        <p class="summaryText">Follow power through Ethiopia’s grid. Take a 15 or 33 kV transformer apart in 3D to see how it works.</p>
+        <div class="actions">
+          <a class="pill solid" href="#explorer/3">3D Explorer <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+          <a class="pill" href="#grid">Trace the grid <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v13m-6-6 6 6 6-6"/></svg></a>
+        </div>
+      </div>
+      <div class="planet">
+        <canvas id="earth" role="img" aria-label="Rotating globe highlighting Ethiopia and supplier countries in the atlas. Arcs represent supplier connections, not power lines."></canvas>
+        <button id="spin" aria-label="Pause globe" title="Pause globe">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10m6-10v10"/><path d="M6 4l10 6-10 6Z"/></svg>
+        </button>
+      </div>
+    </section>
+  </div>
+  <div id="horizon"></div>
+  <section id="grid" aria-labelledby="gridTitle">
+    <div class="gridPin">
+      <div id="relief" role="img" aria-label="Illustration of a power line, a distribution transformer and a house rising from a map of Ethiopia."></div>
+      <h2 id="gridTitle"><span>High voltage</span> <span>in. Household</span> <span>voltage out.</span></h2>
+    </div>
+    <div class="gridStory">
+      <div class="explanation">
+        <p class="kicker">Addis Ababa, Ethiopia</p>
+        <p>Electricity travels across the city at thousands of volts. Close to home, a distribution transformer steps that voltage down.</p>
+        <p>Inside the tank, a changing magnetic field links two sets of windings. Fewer turns on the output side give a lower voltage.</p>
+        <div><a href="#models">Inside the transformer</a><a id="survey" target="_blank" rel="noopener">Grid survey ↗</a></div>
+      </div>
+      <ul class="figures">
+        <li><strong>33 kV</strong>Primary feeder voltage in Addis Ababa</li>
+        <li><strong>15 kV</strong>Second feeder voltage recorded in the city</li>
+        <li><strong>400 V</strong>Between phases on the low-voltage side</li>
+        <li><strong>230 V</strong>Between one phase and neutral at home</li>
+        <li><strong>50 Hz</strong>AC frequency on both sides of the transformer</li>
+      </ul>
+    </div>
+  </section>
+  <section id="models" aria-labelledby="machineTitle">
+    <div class="stage">
+      <div class="behind" aria-hidden="true">Inside the transformer</div>
+      <div class="machineMeta">33 / 0.4 kV <span>SCOTECH · 1,600 kVA</span></div>
+      <div class="progressText" aria-hidden="true">Exploded <output id="percent">0%</output></div>
+      <div class="machine" role="img" aria-label="Exploded view of the 33 kV SCOTECH transformer separating to show its windings and magnetic core."></div>
+      <div class="band">
+        <div class="belt">
+          <div class="lead">
+            <h2 id="machineTitle">Inside the<br>transformer<span>Part by part.</span></h2>
+            <p>Choose a model to rotate it, isolate a component and check the manufacturer’s drawing.</p>
+          </div>
+          <div id="library"></div>
+        </div>
+        <div class="bandTools">
+          <button class="previous" aria-label="Previous model" data-icon="down"></button>
+          <a class="pill" href="#explorer/3">Open 3D explorer ↗</a>
+          <button class="next" aria-label="Next model" data-icon="down"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<main id="workbench" hidden>
+<section id="view" aria-label="Interactive transformer model">
+<div id="scene"></div>
+<svg id="wires" aria-hidden="true"></svg><div id="labels"></div>
+<div class="top">
+<div id="pick">
+<button class="box" id="choose" aria-label="Choose transformer" aria-expanded="false">
+<span data-icon="cube"></span><div><strong id="modelTitle">Conservator type</strong><small>EGYTRAFO · Oil-immersed</small></div><b data-icon="down"></b>
+</button>
+<div id="menu" class="box" hidden>
+<button data-type="3"><strong>33 kV · SCOTECH</strong><small>1,600 kVA · Ethiopian delivery</small></button>
+<button data-type="2"><strong>15 kV · Gritti</strong><small>315 kVA · Voltage reference</small></button>
+<button data-type="0"><strong>Conservator type</strong><small>Corrugated walls · Expansion tank</small></button>
+<button data-type="1"><strong>Hermetic type</strong><small>Sealed tank · Radiator banks</small></button>
+<button data-info data-icon="info">Model details</button>
+</div></div>
+<div class="space"></div>
+<button class="box" id="tags" data-icon="tag" aria-pressed="true" aria-label="Toggle labels"><span>Labels</span></button>
+<button class="box square" id="full" data-icon="expand" aria-label="Expand viewer" title="Expand viewer"></button>
+</div>
+<div id="rail" class="box"><button data-icon="plus" id="plus" aria-label="Zoom in" title="Zoom in"></button><button data-icon="minus" id="minus" aria-label="Zoom out" title="Zoom out"></button><hr><button data-icon="reset" id="reset" aria-label="Reset view" title="Reset view"></button></div>
+<div id="controls" class="box">
+<button id="assembled" data-icon="cube">Assembled</button><button id="exploded" data-icon="layers">Exploded</button><i></i><input id="spread" aria-label="Explosion percentage" type="range" min="0" max="100" value="100"><output id="pct">100%</output></div>
+<div id="focusBar" class="box" hidden><strong></strong><button data-icon="close" id="unfocus">Exit isolation</button></div>
+<button id="note" data-icon="info" data-info>Illustrative 3D model</button>
+</section>
+<aside>
+<div class="head"><h2>Parts explorer <span id="count"></span></h2>
+<label data-icon="search"><input type="search" id="search" placeholder="Search parts…" aria-label="Search parts"></label>
+<div id="filters"><button id="all" aria-pressed="true">All parts</button><button id="spare" aria-pressed="false">Spare parts</button><button id="csv" title="Download component list as CSV" aria-label="Download component list as CSV" data-icon="download">CSV</button></div></div>
+<div id="list"></div></aside>
+</main><section class="page" id="extra" hidden></section>
+<footer><b>Transformer Atlas</b><a href="#home">Home ↑</a><a href="#suppliers">Suppliers</a><a href="#tenders">Tender guide</a><a href="#about">About & sources</a><button id="sources" data-icon="book">References</button></footer>
+<dialog><div class="dialogHead"><h2></h2><button id="close" aria-label="Close" data-icon="close"></button></div><article></article></dialog>
+</body></html>
