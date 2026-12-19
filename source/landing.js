@@ -168,7 +168,7 @@ const landing=(()=>{
      renderer.setPixelRatio(1);renderer.setSize(510,310,false);
      fitCamera(thumbCam,b.getCenter(new V()),Math.max(size.y+.24*size.z,.64*size.x+.31*size.z)*1.21,.61,.28,510/310);
      renderer.render(thumbScene,thumbCam);$('#preview'+t).src=canvas.toDataURL();thumbScene.remove(c);
-     renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(lastWidth,lastHeight);
+      renderer.setPixelRatio(staticMobile.matches?1:Math.min(devicePixelRatio,1.5));renderer.setSize(lastWidth,lastHeight);
      const q=oldProgress;oldProgress=-1;renderMachine(q,ease((q-.65)/.35));
     });
   }
@@ -187,7 +187,7 @@ const landing=(()=>{
     const boxW=Math.min(width,Math.round(unitHeight*1.2));
     machine.style.height=boxH+'px';
     if(boxH!==lastHeight||boxW!==lastWidth){
-      if(!lastWidth)renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+      if(!lastWidth)renderer.setPixelRatio(staticMobile.matches?1:Math.min(devicePixelRatio,1.5));
       renderer.setSize(boxW,boxH);
       lastWidth=boxW;lastHeight=boxH;
     }

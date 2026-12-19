@@ -116,8 +116,8 @@ body.home{background:white;overflow:visible;overflow-x:clip;--gutter:clamp(24px,
   body.home{background:white}
   .home header{position:absolute;pointer-events:none}
   .home .headTools{display:none!important}
-  .home #nav,.home #nav.visible{display:flex!important;position:absolute;top:66px;left:var(--gutter);right:var(--gutter);gap:clamp(4px,1.5vw,8px);height:28px;flex-direction:row;align-items:center;justify-content:space-between;overflow-x:auto;white-space:nowrap}
-  .home #nav a{height:auto;padding:4px 0;font-size:clamp(9px,2.6vw,11px);flex:none}
+  .home #nav,.home #nav.visible{display:flex!important;position:absolute;top:66px;left:var(--gutter);right:var(--gutter);gap:clamp(4px,1.5vw,8px);height:36px;flex-direction:row;align-items:center;justify-content:space-between;overflow-x:auto;white-space:nowrap;z-index:5}
+  .home #nav a{height:auto;padding:8px 0;font-size:clamp(10px,2.8vw,12px);flex:none}
   .home #nav a:nth-child(-n+2),.home #nav a:last-child{display:flex}
   .orbit{height:auto;min-height:100svh;padding-bottom:15svh}
   .hero{background:white!important}
@@ -125,7 +125,7 @@ body.home{background:white;overflow:visible;overflow-x:clip;--gutter:clamp(24px,
   .home .brand{left:var(--gutter);top:24px}
   .home #nav{left:auto;top:18px;right:var(--gutter);align-items:flex-end}
   .home #nav a{font-size:12px;padding:6px 0}
-  .heroCopy{position:relative;left:0;top:0;translate:none;margin:clamp(98px,13.5svh,160px) var(--gutter) 0;width:auto}
+  .heroCopy{position:relative;left:0;top:0;translate:none;margin:clamp(116px,16svh,170px) var(--gutter) 0;width:auto}
   .kicker{font-size:clamp(13px,3.2vw,19px)}
   #slogan{font-size:min(16.6vw,12.4svh,140px);margin:.15em 0 .2em}
   .summaryText{max-width:25em;font-size:clamp(15px,2.55vw,19px)}
@@ -169,7 +169,7 @@ body.home{background:white;overflow:visible;overflow-x:clip;--gutter:clamp(24px,
   .home .brand,.home #nav{top:14px}
   .home .brand{font-size:13px}
   .home .brand svg{width:32px}
-  .home #nav,.home #nav.visible{top:52px}
+  .home #nav,.home #nav.visible{top:42px}
   .heroCopy{margin:83px 0 25px 5vw;align-self:flex-start}
   .kicker{font-size:12px}
   #slogan{font-size:min(8vw,13.8vh)}
