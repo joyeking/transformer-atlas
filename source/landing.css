@@ -123,8 +123,6 @@ body.home{background:white;overflow:visible;overflow-x:clip;--gutter:clamp(24px,
   .hero{background:white!important}
   .hero{position:relative;height:auto;min-height:100svh;display:flex;flex-direction:column}
   .home .brand{left:var(--gutter);top:24px}
-  .home #nav{left:auto;top:18px;right:var(--gutter);align-items:flex-end}
-  .home #nav a{font-size:12px;padding:6px 0}
   .heroCopy{position:relative;left:0;top:0;translate:none;margin:clamp(116px,16svh,170px) var(--gutter) 0;width:auto}
   .kicker{font-size:clamp(13px,3.2vw,19px)}
   #slogan{font-size:min(16.6vw,12.4svh,140px);margin:.15em 0 .2em}
