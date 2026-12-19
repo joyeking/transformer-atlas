@@ -115,7 +115,12 @@ body.home{background:white;overflow:visible;overflow-x:clip;--gutter:clamp(24px,
 @media(orientation:portrait),(max-width:559px),(max-height:500px){
   body.home{background:white}
   .home header{position:absolute;pointer-events:none}
-  .home .headTools,#nav{display:none!important}
+  .home .headTools{display:flex;position:absolute;top:18px;right:var(--gutter);pointer-events:auto}
+  .home .headTools #country,.home .headTools #help{display:none}
+  .home #hamburger{display:flex;padding:0 6px}
+  .home #nav{display:none!important}
+  .home #nav.visible{display:grid!important;position:absolute;top:68px;right:var(--gutter);left:auto;gap:0;height:auto;width:min(220px,calc(100vw - 2 * var(--gutter)));padding:10px;background:white;border:1px solid var(--line);box-shadow:0 10px 30px #24395120;border-radius:12px;z-index:10}
+  .home #nav.visible a{display:flex;height:auto;padding:13px;color:var(--ink)}
   .orbit{height:auto;min-height:100svh;padding-bottom:15svh}
   .hero{background:white!important}
   .hero{position:relative;height:auto;min-height:100svh;display:flex;flex-direction:column}
@@ -123,6 +128,7 @@ body.home{background:white;overflow:visible;overflow-x:clip;--gutter:clamp(24px,
   .home #nav{left:auto;top:18px;right:var(--gutter);align-items:flex-end}
   .home #nav a{font-size:12px;padding:6px 0}
   .home #nav a:last-child{display:none}
+  .home #nav.visible a:last-child{display:flex}
   .heroCopy{position:relative;left:0;top:0;translate:none;margin:clamp(98px,13.5svh,160px) var(--gutter) 0;width:auto}
   .kicker{font-size:clamp(13px,3.2vw,19px)}
   #slogan{font-size:min(16.6vw,12.4svh,140px);margin:.15em 0 .2em}
@@ -140,7 +146,7 @@ body.home{background:white;overflow:visible;overflow-x:clip;--gutter:clamp(24px,
   .figures li{padding:1.2em 0}
   .stage{--edge:45%;--pad:var(--gutter);overflow:clip}
   .belt{gap:9vw;transform:none!important}
-  .band{inset:var(--edge) 0 0!important;height:auto!important}
+  .band{top:100%;right:0;bottom:auto;left:0;height:55%}
   .lead,#library a{width:min(77vw,420px)}
   #library a{padding:0 6vw}
   #library img{height:15svh}
