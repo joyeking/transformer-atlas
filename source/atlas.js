@@ -14,11 +14,11 @@ shrink:'M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3',search:'M18 10.5A7.5 7.5 0 1 1 3 10
 };
 const icon=k=>'<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>';
 $$('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon)));
-const scene=new T.Scene(),cam=new T.OrthographicCamera(-5,5,5,-5,.01,200),renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+const scene=new T.Scene(),cam=new T.OrthographicCamera(-5,5,5,-5,.01,200),renderer=new T.WebGLRenderer({alpha:true,antialias:innerWidth>680,preserveDrawingBuffer:true,powerPreference:'low-power'});
 const canvas=renderer.domElement,view=$('#view'),list=$('#list'),range=$('#spread'),labels=$('#labels'),wires=$('#wires');
 $('#scene').append(canvas);canvas.setAttribute('aria-label','3D transformer. Drag to rotate or use the arrow keys.');canvas.tabIndex=0;
 lighting(scene);
-let yaw=.61,pitch=.31,zoom=1,panX=0,panY=0,w=0,h=0,type=0,spread=1,showLabels=true,selected='',isolated='',spares=false,model,anim=0,frame=0;
+let yaw=.61,pitch=.31,zoom=1,panX=0,panY=0,w=0,h=0,type=0,spread=1,showLabels=true,selected='',isolated='',spares=false,model,anim=0,frame=0,thumbnailJob=0;
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),models=[],thumbs={},caster=new T.Raycaster(),ground=new T.Group();
 for(let i=0;i<2;i++){
  let s=new T.Mesh(new T.PlaneGeometry(i?7:10,i?3.5:5.7),new T.MeshBasicMaterial({map:texture(128,128,(c,w,h)=>{
@@ -37,17 +37,25 @@ function makeThumb(id){
  const b=bounds(clone),d=b.getSize(new V());let angle=.62;
  if(['lid','clamps','core','tank'].includes(id))angle=.73;
  fitCamera(thumbCam,b.getCenter(new V()),Math.max(d.x*.93+d.z*.54,d.y+.28*d.z,.16)*1.24,angle,.36,1);
- renderer.render(thumbScene,thumbCam);thumbs[type+id]=canvas.toDataURL('image/png');thumbScene.remove(clone)
+ renderer.render(thumbScene,thumbCam);thumbs[type+id]=canvas.toDataURL('image/png');
+ const image=list.querySelector('.summary[data-part="'+id+'"] img');if(image)image.src=thumbs[type+id];
+ thumbScene.remove(clone)
 }
 function thumbnails(){
- renderer.setPixelRatio(1);renderer.setSize(160,160,false);
- for(let id of layouts[type])makeThumb(id);
- resize()
+ const job=++thumbnailJob,ids=layouts[type].filter(id=>!thumbs[type+id]);
+ function next(){
+  if(job!==thumbnailJob||!ids.length)return;
+  renderer.setPixelRatio(1);renderer.setSize(160,160,false);
+  makeThumb(ids.shift());resize();render();
+  if(ids.length)requestAnimationFrame(next)
+ }
+ requestAnimationFrame(next)
 }
+function cancelThumbnails(){thumbnailJob++}
 function resize(){
  w=view.clientWidth;h=view.clientHeight;
  if(!h||!w)return;
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h);invalidate()
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(w,h);invalidate()
 }
 function render(){
  frame=0;
@@ -174,7 +182,7 @@ function drawList(scroll=false){
 
  list.innerHTML=(spares?'<div class="hint">EGYTRAFO documents service for these components. Fit and order codes require confirmation.</div>':'')+ids.map(id=>{
  let a=byType[type][id],on=id===selected;
- return '<div class="card '+(on?'open':'')+'"><button class="summary" data-part="'+id+'" aria-expanded="'+on+'"><img alt="" src="'+thumbs[type+id]+'"><div><strong>'+a.name+'</strong><small>'+a.brief+(id==='relay'?' Optional.':'')+'</small></div>'+icon('down')+'</button>'+(on?detail(a):'')+'</div>'
+ return '<div class="card '+(on?'open':'')+'"><button class="summary" data-part="'+id+'" aria-expanded="'+on+'"><img alt=""'+(thumbs[type+id]?' src="'+thumbs[type+id]+'"':'')+'><div><strong>'+a.name+'</strong><small>'+a.brief+(id==='relay'?' Optional.':'')+'</small></div>'+icon('down')+'</button>'+(on?detail(a):'')+'</div>'
  }).join('')+(ids.length?'':'<div id="empty">No matching parts in this view.<button id="clear">Show all parts</button></div>');
  if(scroll&&$('.open'))list.scrollTop+=$('.open').getBoundingClientRect().top-list.getBoundingClientRect().top-10
 }

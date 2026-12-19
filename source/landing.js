@@ -70,7 +70,7 @@ const landing=(()=>{
   let active=false,started=false,animId,lastFrame=0,epoch=0,needsMeasure=true;
   let width,height,gridTop,trackTop,unitHeight,pinned,travel,stop,stripStart,stripLength;
   const stageScene=new T.Scene();lighting(stageScene);
-  let machineModel,oldProgress=-1,lastWidth=0,lastHeight=0;
+  let machineModel,oldProgress=-1,lastWidth=0,lastHeight=0,previewTypes=[],previewFrame=0;
   gridDiagram();
   $('#survey').href=sources.grid[1];
   $('#library').innerHTML=[3,2,0,1].map((t,i)=>{
@@ -139,22 +139,27 @@ const landing=(()=>{
   // The stage borrows the atlas WebGL canvas. Clone transforms, sharing geometry
   // and materials, so the user's selected part and camera stay in the explorer.
   function prepareMachine(){
-    if(machineModel)return;
-    const original=models[3]??=build(3);
-    machineModel={guides:original.guides.clone(),all:[]};
-    for(const part of original.all){
-      if(part.userData.id==='oil')continue;
-      const clone=part.clone();
-      clone.visible=true;
-      clone.children.forEach((m,i)=>m.material=part.children[i].base||m.material);
-      machineModel.all.push({clone,offset:part.userData.d});
+    if(!machineModel){
+      const original=models[3]??=build(3);
+      machineModel={guides:original.guides.clone(),all:[]};
+      for(const part of original.all){
+        if(part.userData.id==='oil')continue;
+        const clone=part.clone();
+        clone.visible=true;
+        clone.children.forEach((m,i)=>m.material=part.children[i].base||m.material);
+        machineModel.all.push({clone,offset:part.userData.d});
+      }
+      previewTypes=[3,2,0,1];
+      stageScene.add(machineModel.guides,...machineModel.all.map(row=>row.clone));
     }
     makePreviews();
-    stageScene.add(machineModel.guides,...machineModel.all.map(row=>row.clone));
   }
   function makePreviews(){
-    for(let t of [3,2,0,1]){
-     const a=models[t]??=build(t),c=new T.Group();
+    if(!active||previewFrame||!previewTypes.length)return;
+    previewFrame=requestAnimationFrame(()=>{
+     previewFrame=0;
+     if(!active)return;
+     const t=previewTypes.shift(),a=models[t]??=build(t),c=new T.Group();
      for(let m of a.all)if(m.userData.id!=='oil'){
       let clone=m.clone();clone.visible=true;clone.position.set(0,0,0);clone.children.forEach((v,i)=>v.material=m.children[i].base||v.material);c.add(clone)
      }
@@ -162,8 +167,10 @@ const landing=(()=>{
      const b=bounds(c),size=b.getSize(new V());
      renderer.setPixelRatio(1);renderer.setSize(510,310,false);
      fitCamera(thumbCam,b.getCenter(new V()),Math.max(size.y+.24*size.z,.64*size.x+.31*size.z)*1.21,.61,.28,510/310);
-     renderer.render(thumbScene,thumbCam);$('#preview'+t).src=canvas.toDataURL();thumbScene.remove(c)
-    }
+     renderer.render(thumbScene,thumbCam);$('#preview'+t).src=canvas.toDataURL();thumbScene.remove(c);
+     renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(lastWidth,lastHeight);
+     const q=oldProgress;oldProgress=-1;renderMachine(q,ease((q-.65)/.35));
+    });
   }
   function renderMachine(q,pull){
     if(q===oldProgress)return;
@@ -180,7 +187,7 @@ const landing=(()=>{
     const boxW=Math.min(width,Math.round(unitHeight*1.2));
     machine.style.height=boxH+'px';
     if(boxH!==lastHeight||boxW!==lastWidth){
-      if(!lastWidth)renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+      if(!lastWidth)renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
       renderer.setSize(boxW,boxH);
       lastWidth=boxW;lastHeight=boxH;
     }
@@ -312,6 +319,9 @@ const landing=(()=>{
   return {setActive(on){
     active=on;
     if(!on){
+      cancelThumbnails();
+      if(previewFrame)cancelAnimationFrame(previewFrame);
+      previewFrame=0;oldProgress=-1;
       header.style.opacity=header.style.visibility='';
       if(canvas.parentNode===machine){
         $('#scene').append(canvas);canvas.tabIndex=0;

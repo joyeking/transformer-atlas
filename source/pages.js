@@ -87,7 +87,7 @@ function route(){
  landing.setActive(home);
  if(explorer){
   const t=arg!==undefined&&/^[0-3]$/.test(arg)?+arg:model?type:3;
-  if(!model||type!==t)change(t);
+  if(!model||type!==t)change(t);else thumbnails();
   if(!selected&&!spares)list.scrollTop=0;
   resize();
  }else if(page==='suppliers')suppliers();else if(page==='tenders')tenders();else if(page==='about')about();
