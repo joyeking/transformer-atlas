@@ -70,7 +70,7 @@ const landing=(()=>{
   let active=false,started=false,mobileStaticDrawn=false,animId,lastFrame=0,epoch=0,needsMeasure=true;
   let width,height,gridTop,trackTop,unitHeight,pinned,travel,stop,stripStart,stripLength;
   const stageScene=new T.Scene();lighting(stageScene);
-  let machineModel,oldProgress=-1,lastWidth=0,lastHeight=0,previewTypes=[],previewFrame=0,previewSet=false;
+  let machineModel,machineModelType=-1,stageType=3,oldProgress=-1,lastWidth=0,lastHeight=0,previewTypes=[],previewFrame=0,previewSet=false;
   gridDiagram();
   $('#survey').href=sources.grid[1];
   $('#library').innerHTML=[3,2,0,1].map((t,i)=>{
@@ -139,8 +139,10 @@ const landing=(()=>{
   // The stage borrows the atlas WebGL canvas. Clone transforms, sharing geometry
   // and materials, so the user's selected part and camera stay in the explorer.
   function prepareMachine(){
-    if(!machineModel){
-      const original=models[3]??=build(3);
+    if(!machineModel||machineModelType!==stageType){
+      if(machineModel)stageScene.remove(machineModel.guides,...machineModel.all.map(r=>r.clone));
+      machineModelType=stageType;
+      const original=models[stageType]??=build(stageType);
       machineModel={guides:original.guides.clone(),all:[]};
       for(const part of original.all){
         if(part.userData.id==='oil')continue;
@@ -149,7 +151,7 @@ const landing=(()=>{
         clone.children.forEach((m,i)=>m.material=part.children[i].base||m.material);
         machineModel.all.push({clone,offset:part.userData.d});
       }
-      previewTypes=[3,2,0,1];
+      previewTypes=[stageType,...[3,2,0,1].filter(t=>t!==stageType)];
       stageScene.add(machineModel.guides,...machineModel.all.map(row=>row.clone));
     }
     makePreviews();
@@ -346,6 +348,12 @@ const landing=(()=>{
   document.addEventListener('visibilitychange',request);
   document.fonts.ready.then(resizeLanding);
   new ResizeObserver(resizeLanding).observe($('#grid'));
+  for(const card of cards)card.onclick=e=>{
+    if(!staticMobile.matches||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    const t=+(card.hash.split('/')[1]??3);
+    if(t!==stageType){stageType=t;oldProgress=-1;request()}
+  };
   for(const anchor of $$('.actions a[href="#grid"],.explanation a[href="#models"]')){
     anchor.onclick=e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;

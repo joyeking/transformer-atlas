@@ -140,7 +140,9 @@ body.home{background:white;overflow:visible;overflow-x:clip;--gutter:clamp(24px,
   .figures strong{font-size:min(17vw,94px)}
   .figures li{padding:1.2em 0}
   .stage{position:sticky;top:0;--edge:45%;--pad:var(--gutter);overflow:clip}
-  .belt{gap:9vw;transform:none!important}
+  .belt{gap:9vw;transform:none!important;width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .belt::-webkit-scrollbar{display:none}
+  .lead{flex:none}
   .band{top:45%;right:0;bottom:auto;left:0;height:55%}
   .lead,#library a{width:min(77vw,420px)}
   #library a{padding:0 6vw}
