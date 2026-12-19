@@ -144,15 +144,15 @@ body.home{background:white;overflow:visible;overflow-x:clip;--gutter:clamp(24px,
   .figures{order:3;margin-top:36px}
   .figures strong{font-size:min(17vw,94px)}
   .figures li{padding:1.2em 0}
-  .stage{--edge:45%;--pad:var(--gutter);overflow:clip}
+  .stage{position:relative;--edge:45%;--pad:var(--gutter);overflow:clip}
   .belt{gap:9vw;transform:none!important}
-  .band{top:100%;right:0;bottom:auto;left:0;height:55%}
+  .band{top:45%;right:0;bottom:auto;left:0;height:55%}
   .lead,#library a{width:min(77vw,420px)}
   #library a{padding:0 6vw}
   #library img{height:15svh}
   #library strong{font-size:min(7.4vw,4.7svh)}
   #machineTitle{font-size:min(11.55vw,7.3svh)}
-  .bandTools{gap:12px}
+  .bandTools{gap:12px}.bandTools button{display:none}
   .machineMeta,.progressText{font-size:11px;top:10px}
   .behind{font-size:min(33vw,27svh)}
 }

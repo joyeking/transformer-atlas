@@ -60,7 +60,7 @@ function gridDiagram() {
   </svg>`;
 }
 const landing=(()=>{
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)'),staticMobile=matchMedia('(orientation:portrait),(max-width:559px),(max-height:500px)');
   const unit=x=>clamp(x,0,1);
   const ease=x=>{x=unit(x);return x*x*(3-2*x)};
   const hero=$('.hero'), copy=$('.heroCopy'), header=$('header'), horizon=$('#horizon');
@@ -272,6 +272,12 @@ const landing=(()=>{
     }
     renderMachine(q,pull);
   }
+  function renderStaticStage(){
+    track.style.height=unitHeight+'px';
+    band.style.top=(100*stop)+'%';band.style.bottom='auto';band.style.height=(100*(1-stop))+'%';
+    behind.style.transform='translateX(0)';$('.bandTools').style.opacity='1';
+    renderMachine(1,1);
+  }
   function toPosition(index){
     const dest=clamp(index,-1,cards.length-1);
     const desired=dest<0?0:cards[dest].offsetLeft-parseFloat(getComputedStyle(belt).paddingLeft);
@@ -293,13 +299,17 @@ const landing=(()=>{
     animId=0;
     if(!active)return;
     if(needsMeasure)measure();
+    if(!staticMobile.matches&&!started)intro();
     const y=window.scrollY,delta=Math.min(.1,(now-lastFrame)/1000);
     lastFrame=now;
     updateHero(y,(now-epoch)/1000,delta);
-    if(y>gridTop-height&&y<trackTop)updateGrid(y);
-    if(y>=trackTop-height*1.18)updateStage(y);
+    if(staticMobile.matches)renderStaticStage();
+    else{
+      if(y>gridTop-height&&y<trackTop)updateGrid(y);
+      if(y>=trackTop-height*1.18)updateStage(y);
+    }
     const gridAnchor=gridTop-(pinned?.47:.95)*height;
-    if((y<gridAnchor-height*.06||(!pinned&&y<gridAnchor+height*.28))&&globe.spinning()&&!document.hidden)request();
+    if(!staticMobile.matches&&(y<gridAnchor-height*.06||(!pinned&&y<gridAnchor+height*.28))&&globe.spinning()&&!document.hidden)request();
   }
   function request(){if(active&&!animId)animId=requestAnimationFrame(frame)}
   function resizeLanding(){needsMeasure=true;request()}
@@ -329,7 +339,7 @@ const landing=(()=>{
       }
       return;
     }
-    if(!started)intro();
+    if(!started&&!staticMobile.matches)intro();
     resizeLanding();
   }};
 })();
