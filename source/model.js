@@ -431,7 +431,9 @@ function build(type){
    let pos=[],nor=[],index=[],offset=0;
    for(let m of ms){
     m.updateMatrix();let geo=m.geometry.clone().applyMatrix4(m.matrix),p=geo.attributes.position;
-    pos.push(...p.array);nor.push(...geo.attributes.normal.array);
+    // Large spread arguments can exceed the JavaScript call-stack limit on phones.
+    for(const value of p.array)pos.push(value);
+    for(const value of geo.attributes.normal.array)nor.push(value);
     if(geo.index)for(let j of geo.index.array)index.push(offset+j);else for(let j=0;j<p.count;j++)index.push(offset+j);
     offset+=p.count;a.remove(m)
    }

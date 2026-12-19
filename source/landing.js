@@ -159,6 +159,8 @@ const landing=(()=>{
   const previewSVG='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect x="30" y="22" width="60" height="48" rx="3" fill="#9fb2c9"/><rect x="45" y="8" width="8" height="15" fill="#dbe6f2"/><rect x="67" y="8" width="8" height="15" fill="#dbe6f2"/></svg>');
   function makePreviews(){
     if(!hasWebGL){if(!previewSet){for(const img of $$('#library img'))img.src=previewSVG;previewSet=true}return}
+    // Avoid building four extra WebGL models on memory-constrained phones.
+    if(staticMobile.matches){if(!previewSet){for(const img of $$('#library img'))img.src=previewSVG;previewSet=true}return}
     if(!active||previewFrame||!previewTypes.length)return;
     previewFrame=requestAnimationFrame(()=>{
      previewFrame=0;
@@ -330,7 +332,9 @@ const landing=(()=>{
       header.style.opacity=header.style.visibility='';hero.style.visibility='';
       copy.style.opacity=copy.style.transform='';$('#earth').style.opacity=1;
       if(!mobileStaticDrawn){globe.draw(10,0,0);mobileStaticDrawn=true}
-      renderStaticStage(y);
+      // Building the 3D scene at page load can exhaust mobile GPU memory.
+      // Wait until the user approaches the transformer section.
+      if(y+height>=trackTop-height*.35)renderStaticStage(y);
     }
     else{
       updateHero(y,(now-epoch)/1000,delta);
@@ -348,12 +352,6 @@ const landing=(()=>{
   document.addEventListener('visibilitychange',request);
   document.fonts.ready.then(resizeLanding);
   new ResizeObserver(resizeLanding).observe($('#grid'));
-  for(const card of cards)card.onclick=e=>{
-    if(!staticMobile.matches||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();
-    const t=+(card.hash.split('/')[1]??3);
-    if(t!==stageType){stageType=t;oldProgress=-1;request()}
-  };
   for(const anchor of $$('.actions a[href="#grid"],.explanation a[href="#models"]')){
     anchor.onclick=e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
@@ -361,7 +359,7 @@ const landing=(()=>{
       $(anchor.hash).scrollIntoView({behavior:motion.matches?'instant':'smooth'});
     };
   }
-  return {setActive(on){
+  return {fallbackSVG:explodedSVG,setActive(on){
     active=on;
     if(!on){
       cancelThumbnails();

@@ -16,7 +16,7 @@ const icon=k=>'<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24
 $$('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon)));
 const scene=new T.Scene(),cam=new T.OrthographicCamera(-5,5,5,-5,.01,200);
 let hasWebGL=true,renderer;
-try{renderer=new T.WebGLRenderer({alpha:true,antialias:innerWidth>680,preserveDrawingBuffer:true,powerPreference:'low-power'})}
+try{renderer=new T.WebGLRenderer({alpha:true,antialias:innerWidth>680,preserveDrawingBuffer:!matchMedia('(pointer: coarse)').matches,powerPreference:'low-power'})}
 catch(e){hasWebGL=false;renderer={domElement:document.createElement('canvas'),setPixelRatio(){},setSize(){},render(){}}}
 const canvas=renderer.domElement,view=$('#view'),list=$('#list'),range=$('#spread'),labels=$('#labels'),wires=$('#wires');
 $('#scene').append(canvas);canvas.setAttribute('aria-label','3D transformer. Drag to rotate or use the arrow keys.');canvas.tabIndex=0;
@@ -45,6 +45,11 @@ function makeThumb(id){
  thumbScene.remove(clone)
 }
 function thumbnails(){
+ if(!hasWebGL||matchMedia('(pointer: coarse)').matches){
+  // Generating 20+ GPU snapshots competes with the model for phone memory.
+  cancelThumbnails();
+  return
+ }
  const job=++thumbnailJob,ids=layouts[type].filter(id=>!thumbs[type+id]);
  function next(){
   if(job!==thumbnailJob||!ids.length)return;
@@ -58,11 +63,16 @@ function cancelThumbnails(){thumbnailJob++}
 function resize(){
  w=view.clientWidth;h=view.clientHeight;
  if(!h||!w)return;
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(w,h);invalidate()
+ renderer.setPixelRatio(matchMedia('(pointer: coarse)').matches?1:Math.min(devicePixelRatio,1.5));renderer.setSize(w,h);invalidate()
 }
 function render(){
  frame=0;
  if(!w||!h||!model||$('#workbench').hidden)return;
+ if(!hasWebGL){
+  showModelFallback();
+  wires.innerHTML='';labels.innerHTML='';
+  return
+ }
  let p=spread;
  for(let a of model.all){
   let id=a.userData.id;
@@ -214,6 +224,21 @@ function change(t){
  $$('[data-type]').forEach(el=>el.classList.toggle('current',+el.dataset.type===t));
  $('#search').value='';thumbnails();filter(false);fit();expand(1,false)
 }
+function showModelFallback(){
+ let fallback=document.querySelector('#scene .modelFallback');
+ if(!fallback){
+  fallback=document.createElement('div');
+  fallback.className='modelFallback';
+  fallback.innerHTML='<p>3D is unavailable on this browser. The parts list is still available.</p>'+landing.fallbackSVG();
+  document.querySelector('#scene').append(fallback);
+ }
+}
+canvas.addEventListener('webglcontextlost',()=>{
+ hasWebGL=false;
+ cancelThumbnails();
+ showModelFallback();
+ invalidate();
+});
 function dialog(id){
  if(id==='info'&&type>1){
   let a=catalogues[type];$('dialog h2').textContent=a.brand+' '+a.model;
