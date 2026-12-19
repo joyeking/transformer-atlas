@@ -67,7 +67,7 @@ const landing=(()=>{
   const globe=createGlobe($('#earth'),motion), track=$('#models'), stage=$('.stage');
   const machine=$('.machine'), belt=$('.belt'), behind=$('.behind'), band=$('.band');
   const prev=$('.previous'),next=$('.next'), relief=$('#relief');
-  let active=false,started=false,animId,lastFrame=0,epoch=0,needsMeasure=true;
+  let active=false,started=false,mobileStaticDrawn=false,animId,lastFrame=0,epoch=0,needsMeasure=true;
   let width,height,gridTop,trackTop,unitHeight,pinned,travel,stop,stripStart,stripLength;
   const stageScene=new T.Scene();lighting(stageScene);
   let machineModel,oldProgress=-1,lastWidth=0,lastHeight=0,previewTypes=[],previewFrame=0;
@@ -302,9 +302,14 @@ const landing=(()=>{
     if(!staticMobile.matches&&!started)intro();
     const y=window.scrollY,delta=Math.min(.1,(now-lastFrame)/1000);
     lastFrame=now;
-    updateHero(y,(now-epoch)/1000,delta);
-    if(staticMobile.matches)renderStaticStage();
+    if(staticMobile.matches){
+      header.style.opacity=header.style.visibility='';hero.style.visibility='';
+      copy.style.opacity=copy.style.transform='';$('#earth').style.opacity=1;
+      if(!mobileStaticDrawn){globe.draw(10,0,0);mobileStaticDrawn=true}
+      renderStaticStage();
+    }
     else{
+      updateHero(y,(now-epoch)/1000,delta);
       if(y>gridTop-height&&y<trackTop)updateGrid(y);
       if(y>=trackTop-height*1.18)updateStage(y);
     }
@@ -312,7 +317,7 @@ const landing=(()=>{
     if(!staticMobile.matches&&(y<gridAnchor-height*.06||(!pinned&&y<gridAnchor+height*.28))&&globe.spinning()&&!document.hidden)request();
   }
   function request(){if(active&&!animId)animId=requestAnimationFrame(frame)}
-  function resizeLanding(){needsMeasure=true;request()}
+  function resizeLanding(){needsMeasure=true;mobileStaticDrawn=false;request()}
   globe.controls(request);
   window.addEventListener('scroll',request,{passive:true});
   window.addEventListener('resize',resizeLanding);
@@ -331,7 +336,7 @@ const landing=(()=>{
     if(!on){
       cancelThumbnails();
       if(previewFrame)cancelAnimationFrame(previewFrame);
-      previewFrame=0;oldProgress=-1;
+      previewFrame=0;oldProgress=-1;mobileStaticDrawn=false;
       header.style.opacity=header.style.visibility='';
       if(canvas.parentNode===machine){
         $('#scene').append(canvas);canvas.tabIndex=0;
