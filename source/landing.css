@@ -150,6 +150,9 @@ body.home{background:white;overflow:visible;overflow-x:clip;--gutter:clamp(24px,
   .bandTools{gap:12px}.bandTools button{display:none}
   .machineMeta,.progressText{font-size:11px;top:10px}
   .behind{font-size:min(33vw,27svh)}
+  footer,.home footer{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  footer::-webkit-scrollbar,.home footer::-webkit-scrollbar{display:none}
+  footer a,footer b,footer button{flex:none}
 }
 @media(max-width:370px){
   body.home{--gutter:17px}

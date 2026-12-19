@@ -290,7 +290,7 @@ const landing=(()=>{
     const p=clamp((y-trackTop)/span,0,1);
     band.style.top=(100*(1-p*(1-stop)))+'%';band.style.bottom='auto';band.style.height=(100*(1-stop))+'%';
     behind.style.transform='translateX(0)';$('.bandTools').style.opacity='1';
-    if(hasWebGL)renderMachine(p,p);
+    if(hasWebGL&&!staticMobile.matches)renderMachine(p,p);
     else{
       if(!machine.querySelector('.explodedStatic')){
         if(canvas.parentNode===machine)$('#scene').append(canvas);
