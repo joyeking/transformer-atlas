@@ -70,7 +70,7 @@ const landing=(()=>{
   let active=false,started=false,mobileStaticDrawn=false,animId,lastFrame=0,epoch=0,needsMeasure=true;
   let width,height,gridTop,trackTop,unitHeight,pinned,travel,stop,stripStart,stripLength;
   const stageScene=new T.Scene();lighting(stageScene);
-  let machineModel,oldProgress=-1,lastWidth=0,lastHeight=0,previewTypes=[],previewFrame=0;
+  let machineModel,oldProgress=-1,lastWidth=0,lastHeight=0,previewTypes=[],previewFrame=0,previewSet=false;
   gridDiagram();
   $('#survey').href=sources.grid[1];
   $('#library').innerHTML=[3,2,0,1].map((t,i)=>{
@@ -156,7 +156,7 @@ const landing=(()=>{
   }
   const previewSVG='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect x="30" y="22" width="60" height="48" rx="3" fill="#9fb2c9"/><rect x="45" y="8" width="8" height="15" fill="#dbe6f2"/><rect x="67" y="8" width="8" height="15" fill="#dbe6f2"/></svg>');
   function makePreviews(){
-    if(!hasWebGL||staticMobile.matches){for(const img of $$('#library img'))img.src=previewSVG;return}
+    if(!hasWebGL||staticMobile.matches){if(!previewSet){for(const img of $$('#library img'))img.src=previewSVG;previewSet=true}return}
     if(!active||previewFrame||!previewTypes.length)return;
     previewFrame=requestAnimationFrame(()=>{
      previewFrame=0;
@@ -211,7 +211,7 @@ const landing=(()=>{
     travel=Math.max(0,belt.offsetWidth-width);
     stripStart=trackTop+1.85*unitHeight;
     stripLength=Math.max(.65,travel/width)*unitHeight;
-    track.style.height=(stripStart-trackTop+stripLength+unitHeight)+'px';
+    track.style.height=(staticMobile.matches?2.6*unitHeight:stripStart-trackTop+stripLength+unitHeight)+'px';
     globe.resize();
     const sloganBottom=$('#slogan').getBoundingClientRect().bottom;
     document.body.style.setProperty('--slogan-bottom',Math.round(sloganBottom)+'px');
@@ -278,26 +278,27 @@ const landing=(()=>{
     <g fill="none" stroke="#8fa5bd" stroke-width="1" stroke-dasharray="3 4"><path d="M232 56h74M232 118h74M232 190h74M232 262h74M232 344h74M232 414h74"/></g>
     <g fill="#22344a" font="12px monospace"><text x="310" y="60">Bushings</text><text x="310" y="122">Cover</text><text x="310" y="194">Windings</text><text x="310" y="266">Core</text><text x="310" y="348">Tank</text><text x="310" y="418">Base</text></g>
     <g stroke="#33465f" stroke-width="1.2" stroke-linejoin="round">
-      <g fill="#e4ecf6"><path d="M104 30h16l-3 28h-10zM136 30h16l-3 28h-10zM168 30h16l-3 28h-10z"/><path d="M101 58h22l-2 8h-18zM133 58h22l-2 8h-18zM165 58h22l-2 8h-18z"/></g>
-      <path fill="#9db4cc" d="M78 104 176 78l84 22-98 26z"/><path fill="#6f8aa8" d="M78 104l84 22v8l-84-22z"/><path fill="#587394" d="M162 126l98-26v8l-98 26z"/>
-      <g fill="#c8763d"><ellipse cx="138" cy="166" rx="42" ry="13"/><path d="M96 166v26c0 8 19 14 42 14s42-6 42-14v-26z"/><ellipse cx="138" cy="166" rx="27" ry="8" fill="#8e4f28"/></g>
-      <g fill="#3d5068"><path d="M108 220 164 206l46 13-56 14z"/><path d="M108 220l46 13v58l-46-13z" fill="#2c3d52"/><path d="M154 233l56-14v58l-56 14z" fill="#253549"/><path d="M123 240v50M145 246v50" stroke="#6c829c"/></g>
-      <path fill="#9db4cc" d="M74 330 172 302l82 22-98 28z"/><path fill="#7893b2" d="M74 330l82 28v64l-82-28z"/><path fill="#5c7594" d="M156 358l98-28v64l-98 28z"/>
-      <g fill="#c9d8e8"><path d="M70 402 172 376l88 24-102 26z"/><path d="M70 402l88 24v10l-88-24z" fill="#8ba3bf"/><path d="M158 426l102-26v10l-102 26z" fill="#728daa"/></g>
+      <g fill="#e4ecf6" data-slide="70"><path d="M104 30h16l-3 28h-10zM136 30h16l-3 28h-10zM168 30h16l-3 28h-10z"/><path d="M101 58h22l-2 8h-18zM133 58h22l-2 8h-18zM165 58h22l-2 8h-18z"/></g>
+      <g data-slide="45"><path fill="#9db4cc" d="M78 104 176 78l84 22-98 26z"/><path fill="#6f8aa8" d="M78 104l84 22v8l-84-22z"/><path fill="#587394" d="M162 126l98-26v8l-98 26z"/></g>
+      <g fill="#c8763d" data-slide="25"><ellipse cx="138" cy="166" rx="42" ry="13"/><path d="M96 166v26c0 8 19 14 42 14s42-6 42-14v-26z"/><ellipse cx="138" cy="166" rx="27" ry="8" fill="#8e4f28"/></g>
+      <g fill="#3d5068" data-slide="0"><path d="M108 220 164 206l46 13-56 14z"/><path d="M108 220l46 13v58l-46-13z" fill="#2c3d52"/><path d="M154 233l56-14v58l-56 14z" fill="#253549"/><path d="M123 240v50M145 246v50" stroke="#6c829c"/></g>
+      <g data-slide="-18"><path fill="#9db4cc" d="M74 330 172 302l82 22-98 28z"/><path fill="#7893b2" d="M74 330l82 28v64l-82-28z"/><path fill="#5c7594" d="M156 358l98-28v64l-98 28z"/></g>
+      <g fill="#c9d8e8" data-slide="-42"><path d="M70 402 172 376l88 24-102 26z"/><path d="M70 402l88 24v10l-88-24z" fill="#8ba3bf"/><path d="M158 426l102-26v10l-102 26z" fill="#728daa"/></g>
     </g></svg>`}
-  function renderStaticStage(){
-    track.style.height=unitHeight+'px';
-    band.style.top=(100*stop)+'%';band.style.bottom='auto';band.style.height=(100*(1-stop))+'%';
+  function renderStaticStage(y){
+    const span=Math.max(1,track.offsetHeight-height);
+    const p=clamp((y-trackTop)/span,0,1);
+    band.style.top=(100*(1-p*(1-stop)))+'%';band.style.bottom='auto';band.style.height=(100*(1-stop))+'%';
     behind.style.transform='translateX(0)';$('.bandTools').style.opacity='1';
-    if(staticMobile.matches){
+    if(hasWebGL)renderMachine(p,p);
+    else{
       if(!machine.querySelector('.explodedStatic')){
         if(canvas.parentNode===machine)$('#scene').append(canvas);
         machine.innerHTML=explodedSVG();
       }
-      $('#percent').value='100%';
-      return;
+      for(const g of $$('.explodedStatic [data-slide]'))g.setAttribute('transform','translate(0 '+(g.dataset.slide*(1-p))+')');
     }
-    renderMachine(1,1);
+    $('#percent').value=Math.round(100*ease((p-.06)/.69))+'%';
   }
   function toPosition(index){
     const dest=clamp(index,-1,cards.length-1);
@@ -327,7 +328,7 @@ const landing=(()=>{
       header.style.opacity=header.style.visibility='';hero.style.visibility='';
       copy.style.opacity=copy.style.transform='';$('#earth').style.opacity=1;
       if(!mobileStaticDrawn){globe.draw(10,0,0);mobileStaticDrawn=true}
-      renderStaticStage();
+      renderStaticStage(y);
     }
     else{
       updateHero(y,(now-epoch)/1000,delta);
@@ -357,7 +358,7 @@ const landing=(()=>{
     if(!on){
       cancelThumbnails();
       if(previewFrame)cancelAnimationFrame(previewFrame);
-      previewFrame=0;oldProgress=-1;mobileStaticDrawn=false;
+      previewFrame=0;oldProgress=-1;mobileStaticDrawn=false;previewSet=false;
       header.style.opacity=header.style.visibility='';
       if(canvas.parentNode===machine){
         $('#scene').append(canvas);canvas.tabIndex=0;

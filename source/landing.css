@@ -139,7 +139,7 @@ body.home{background:white;overflow:visible;overflow-x:clip;--gutter:clamp(24px,
   .figures{order:3;margin-top:36px}
   .figures strong{font-size:min(17vw,94px)}
   .figures li{padding:1.2em 0}
-  .stage{position:relative;--edge:45%;--pad:var(--gutter);overflow:clip}
+  .stage{position:sticky;top:0;--edge:45%;--pad:var(--gutter);overflow:clip}
   .belt{gap:9vw;transform:none!important}
   .band{top:45%;right:0;bottom:auto;left:0;height:55%}
   .lead,#library a{width:min(77vw,420px)}
