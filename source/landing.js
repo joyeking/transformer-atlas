@@ -156,7 +156,7 @@ const landing=(()=>{
   }
   const previewSVG='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect x="30" y="22" width="60" height="48" rx="3" fill="#9fb2c9"/><rect x="45" y="8" width="8" height="15" fill="#dbe6f2"/><rect x="67" y="8" width="8" height="15" fill="#dbe6f2"/></svg>');
   function makePreviews(){
-    if(!hasWebGL||staticMobile.matches){if(!previewSet){for(const img of $$('#library img'))img.src=previewSVG;previewSet=true}return}
+    if(!hasWebGL){if(!previewSet){for(const img of $$('#library img'))img.src=previewSVG;previewSet=true}return}
     if(!active||previewFrame||!previewTypes.length)return;
     previewFrame=requestAnimationFrame(()=>{
      previewFrame=0;
@@ -290,7 +290,7 @@ const landing=(()=>{
     const p=clamp((y-trackTop)/span,0,1);
     band.style.top=(100*(1-p*(1-stop)))+'%';band.style.bottom='auto';band.style.height=(100*(1-stop))+'%';
     behind.style.transform='translateX(0)';$('.bandTools').style.opacity='1';
-    if(hasWebGL&&!staticMobile.matches)renderMachine(p,p);
+    if(hasWebGL)renderMachine(p,p);
     else{
       if(!machine.querySelector('.explodedStatic')){
         if(canvas.parentNode===machine)$('#scene').append(canvas);
