@@ -71,6 +71,7 @@ body.home{background:white;overflow:visible;overflow-x:clip;--gutter:clamp(24px,
 .stage{height:100vh;height:100svh;position:sticky;top:0;overflow:hidden;--edge:51%;--pad:5vw}
 .machine{position:absolute;left:0;top:0;width:100%;height:100%;display:grid;place-items:center;pointer-events:none}
 .machine canvas{display:block;max-width:100%;max-height:100%}
+.explodedStatic{display:block;width:100%;height:100%}
 .machineMeta,.progressText{position:absolute;top:5%;left:var(--pad);font:500 clamp(12px,1vw,18px)/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .machineMeta span{display:block;color:var(--muted);font-size:.9em}
 .progressText{left:auto;right:var(--pad)}

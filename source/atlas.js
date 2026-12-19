@@ -14,7 +14,10 @@ shrink:'M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3',search:'M18 10.5A7.5 7.5 0 1 1 3 10
 };
 const icon=k=>'<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>';
 $$('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon)));
-const scene=new T.Scene(),cam=new T.OrthographicCamera(-5,5,5,-5,.01,200),renderer=new T.WebGLRenderer({alpha:true,antialias:innerWidth>680,preserveDrawingBuffer:true,powerPreference:'low-power'});
+const scene=new T.Scene(),cam=new T.OrthographicCamera(-5,5,5,-5,.01,200);
+let hasWebGL=true,renderer;
+try{renderer=new T.WebGLRenderer({alpha:true,antialias:innerWidth>680,preserveDrawingBuffer:true,powerPreference:'low-power'})}
+catch(e){hasWebGL=false;renderer={domElement:document.createElement('canvas'),setPixelRatio(){},setSize(){},render(){}}}
 const canvas=renderer.domElement,view=$('#view'),list=$('#list'),range=$('#spread'),labels=$('#labels'),wires=$('#wires');
 $('#scene').append(canvas);canvas.setAttribute('aria-label','3D transformer. Drag to rotate or use the arrow keys.');canvas.tabIndex=0;
 lighting(scene);
